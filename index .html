@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090914">
+<title>CONSULTA VIPP</title>
+<style>
+:root{--bg:#080812;--panel:#141426;--panel2:#1b1a31;--pink:#ff4fa3;--blue:#4b8dff;--muted:#aaa9c3;--white:#f7f6ff;--line:#34324e}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 15% 5%,#25205a 0,transparent 38%),radial-gradient(ellipse at 90% 25%,#401638 0,transparent 34%),linear-gradient(145deg,#080812,#101020 55%,#080812)}
+.wrap{width:min(100% - 28px,720px);margin:0 auto;padding:24px 0 50px}.brand{text-align:center;margin:6px 0 22px}.logo{font-weight:900;letter-spacing:2px;font-size:clamp(23px,6vw,31px);background:linear-gradient(90deg,#ff66b4,#7b8dff);-webkit-background-clip:text;background-clip:text;color:transparent}.tag{font-size:11px;color:#b9b6d5;letter-spacing:2px;margin-top:4px}
+.progress{display:flex;gap:7px;margin:0 0 18px}.bar{height:5px;flex:1;border-radius:9px;background:#302e47}.bar.active{background:linear-gradient(90deg,var(--pink),var(--blue))}
+.card{background:linear-gradient(145deg,rgba(25,24,46,.96),rgba(15,15,29,.97));border:1px solid rgba(150,139,220,.2);border-radius:20px;padding:22px;box-shadow:0 18px 55px #0007}
+.kicker{font-size:11px;color:#b5b2d1;letter-spacing:1.5px;text-transform:uppercase}.title{font-size:22px;line-height:1.25;margin:8px 0 7px}.desc{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 20px}
+label{display:block;font-size:12px;color:#d9d7ed;margin:14px 0 7px}input[type=text],input[type=url],textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#0d0d1b;color:white;padding:13px 14px;font:inherit;font-size:14px;outline:none}input:focus,textarea:focus{border-color:#8b78ff;box-shadow:0 0 0 3px #7663ff20}input::placeholder{color:#77758f}
+.btn{border:0;border-radius:12px;padding:13px 17px;color:white;font-weight:800;font-size:12px;letter-spacing:.5px;background:linear-gradient(100deg,var(--pink),#9264ed 55%,var(--blue));cursor:pointer;min-height:45px}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:#24233b;border:1px solid #484566}.actions{display:flex;gap:10px;margin-top:20px}.actions .btn{flex:1}.note{font-size:11px;line-height:1.55;color:#aaa8c3;background:#111124;border:1px solid #302e49;border-radius:12px;padding:12px;margin-top:15px}.notice{padding:12px 13px;border-radius:12px;background:#17162c;border:1px solid #4b4774;color:#d5d1f4;font-size:12px;line-height:1.5;margin:14px 0}.error{color:#ff9fc8;font-size:12px;margin-top:8px;min-height:16px}
+.hidden{display:none!important}.profile{display:flex;align-items:center;gap:13px;background:#101020;border:1px solid var(--line);padding:14px;border-radius:14px;margin:15px 0}.avatar{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--blue));font-size:20px;font-weight:900}.profile strong{font-size:14px}.profile small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat{background:#101020;border:1px solid var(--line);border-radius:12px;padding:12px 7px;text-align:center}.stat b{display:block;font-size:16px}.stat span{font-size:10px;color:var(--muted)}
+.upload{border:1px dashed #5b567e;background:#111124;border-radius:14px;padding:16px;text-align:center}.upload input{max-width:100%;font-size:12px;color:var(--muted)}.preview{max-width:100%;max-height:230px;object-fit:contain;border-radius:10px;margin-top:12px}
+.choice-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}.choice{border:1px solid var(--line);border-radius:13px;padding:14px;background:#101020;cursor:pointer;text-align:center}.choice input{accent-color:#ff5ba9}.choice:has(input:checked){border-color:#a16bff;background:#211b3b}.choice b{display:block;font-size:12px;margin-top:7px}.choice span{font-size:11px;color:var(--muted)}
+.result-box{text-align:center;padding:24px 12px}.status{display:inline-block;border:1px solid #7460b7;color:#d9cbff;background:#211b3b;border-radius:30px;padding:7px 12px;font-size:10px;letter-spacing:1px;font-weight:800}.result-box h2{font-size:21px;margin:14px 0 7px}.result-box p{font-size:13px;color:var(--muted);line-height:1.6}.footer{text-align:center;color:#77758e;font-size:10px;margin-top:18px}
+@media(max-width:430px){.card{padding:18px}.title{font-size:20px}.actions{flex-direction:column-reverse}.grid{gap:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand"><div class="logo">CONSULTA VIPP</div><div class="tag">CONSULTE SEUS RESULTADOS</div></header>
+  <div class="progress" aria-label="Progresso das etapas"><div class="bar active"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+  <main class="card">
+    <section class="step" id="step1">
+      <div class="kicker">Etapa 1 de 4</div><h1 class="title">Encontre seu perfil</h1>
+      <p class="desc">Digite seu @ do Instagram para iniciar a consulta.</p>
+      <label for="handle">Seu @ do Instagram</label>
+      <input id="handle" type="text" placeholder="@seuusuario" autocomplete="off" maxlength="30">
+      <div class="error" id="err1"></div>
+      <div class="note">Digite apenas o nome de usuário, com ou sem @. Não informe sua senha do Instagram.</div>
+      <div class="actions"><button class="btn" id="go1">CONTINUAR</button></div>
+    </section>
+
+    <section class="step hidden" id="step2">
+      <div class="kicker">Etapa 2 de 4</div><h1 class="title">Confirme seu perfil</h1>
+      <p class="desc">Confira o @ informado antes de seguir para os dados da batalha.</p>
+      <div class="profile"><div class="avatar" id="avatar">?</div><div><strong id="profileName">@usuario</strong><small>Perfil informado para consulta</small></div></div>
+      <div class="grid">
+        <div class="stat"><b>—</b><span>SEGUIDORES</span></div>
+        <div class="stat"><b>—</b><span>PUBLICAÇÕES</span></div>
+        <div class="stat"><b>—</b><span>SEGUINDO</span></div>
+      </div>
+      <div class="notice"><b>Sobre os dados do Instagram:</b> a foto, seguidores, publicações e seguindo ainda não podem ser carregados automaticamente neste arquivo. Para mostrar dados verdadeiros, será necessária uma integração autorizada com a Meta e um servidor. Nenhum número ou foto fictícia será exibido.</div>
+      <div class="error" id="err2"></div>
+      <div class="actions"><button class="btn secondary" data-back="1">VOLTAR</button><button class="btn" id="go2">SIM, SOU EU</button></div>
+    </section>
+
+    <section class="step hidden" id="step3">
+      <div class="kicker">Etapa 3 de 4</div><h1 class="title">Envie os dados da batalha</h1>
+      <p class="desc">Envie a imagem do Story e informe o link para identificarmos qual lado do duelo você quer consultar.</p>
+      <label for="storyImage">Foto/print da batalha</label>
+      <div class="upload"><input id="storyImage" type="file" accept="image/*"><img id="preview" class="preview hidden" alt="Prévia do print enviado"></div>
+      <label for="storyUrl">Link do Story do Instagram</label>
+      <input id="storyUrl" type="url" placeholder="https://www.instagram.com/stories/...">
+      <label>Qual participante é você?</label>
+      <div class="choice-wrap">
+        <label class="choice"><input type="radio" name="position" value="cima"><b>🔼 PARTICIPANTE DE CIMA</b><span>Quero consultar os votos desta pessoa</span></label>
+        <label class="choice"><input type="radio" name="position" value="baixo"><b>🔽 PARTICIPANTE DE BAIXO</b><span>Quero consultar os votos desta pessoa</span></label>
+      </div>
+      <div class="error" id="err3"></div>
+      <div class="note">O envio ficará registrado neste navegador como uma solicitação pendente. O link do Story, sozinho, não permite acessar a lista de quem votou; os votantes precisam ser conferidos por uma fonte autorizada antes da publicação.</div>
+      <div class="actions"><button class="btn secondary" data-back="2">VOLTAR</button><button class="btn" id="go3">ENVIAR PARA CONFERÊNCIA</button></div>
+    </section>
+
+    <section class="step hidden" id="step4">
+      <div class="kicker">Etapa 4 de 4</div><h1 class="title">Acompanhe seus resultados</h1>
+      <div class="result-box">
+        <span class="status" id="status">AGUARDANDO CONFERÊNCIA</span>
+        <h2 id="resultHandle">@usuario</h2>
+        <p id="resultDescription">Sua solicitação foi registrada neste navegador. Os resultados aparecerão aqui depois que os dados forem conferidos e publicados.</p>
+        <div class="grid">
+          <div class="stat"><b>—</b><span>VOTOS IDENTIFICADOS</span></div>
+          <div class="stat"><b>—</b><span>VOTANTES PUBLICADOS</span></div>
+          <div class="stat"><b id="resultSide">—</b><span>SUA POSIÇÃO</span></div>
+        </div>
+        <p style="margin-top:16px">Última atualização: <span id="updated">Ainda não publicada</span></p>
+      </div>
+      <div class="notice">A lista de @ dos votantes só será exibida quando houver dados reais conferidos e publicados. Esta versão não inventa votos nem acessa dados privados do Instagram.</div>
+      <div class="actions"><button class="btn secondary" id="restart">NOVA CONSULTA</button><button class="btn" id="copySummary">COPIAR PROTOCOLO</button></div>
+    </section>
+  </main>
+  <div class="footer">CONSULTA VIPP • Versão inicial do site público</div>
+</div>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ let current=1, request={handle:"",storyUrl:"",position:"",fileName:"",createdAt:""};
+ function show(n){current=n;document.querySelectorAll(".step").forEach((s,i)=>s.classList.toggle("hidden",i!==n-1));document.querySelectorAll(".bar").forEach((b,i)=>b.classList.toggle("active",i<n));window.scrollTo({top:0,behavior:"smooth"});}
+ function cleanHandle(v){return v.trim().replace(/^@+/,"").replace(/\s/g,"");}
+ $("go1").addEventListener("click",()=>{const h=cleanHandle($("handle").value);if(!/^[A-Za-z0-9._]{1,30}$/.test(h)){$("err1").textContent="Digite um @ válido, usando letras, números, ponto ou underline.";return;}request.handle="@"+h;$("err1").textContent="";$("profileName").textContent=request.handle;$("avatar").textContent=h.charAt(0).toUpperCase();show(2);});
+ $("go2").addEventListener("click",()=>show(3));
+ document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>show(Number(b.dataset.back))));
+ $("storyImage").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")){ $("err3").textContent="Selecione um arquivo de imagem.";return;}const reader=new FileReader();reader.onload=()=>{$("preview").src=reader.result;$("preview").classList.remove("hidden");};reader.readAsDataURL(f);});
+ $("go3").addEventListener("click",()=>{
+   const url=$("storyUrl").value.trim(), file=$("storyImage").files[0], pos=document.querySelector('input[name="position"]:checked');
+   $("err3").textContent="";
+   if(!file){$("err3").textContent="Envie a foto ou print da batalha.";return;}
+   if(!/^https:\/\/(www\.)?instagram\.com\//i.test(url)){ $("err3").textContent="Cole um link válido do Instagram começando com https://www.instagram.com/";return;}
+   if(!pos){$("err3").textContent="Selecione se você é o participante de cima ou de baixo.";return;}
+   request.storyUrl=url;request.position=pos.value;request.fileName=file.name;request.createdAt=new Date().toLocaleString("pt-BR");
+   try{localStorage.setItem("consultaVippRequest",JSON.stringify(request));}catch(e){}
+   $("resultHandle").textContent=request.handle;$("resultSide").textContent=pos.value==="cima"?"CIMA":"BAIXO";$("updated").textContent=request.createdAt;
+   $("resultDescription").textContent="Sua solicitação foi registrada neste navegador. Guarde o protocolo; a equipe precisará conferir a batalha antes de publicar os votantes.";
+   show(4);
+ });
+ $("restart").addEventListener("click",()=>{request={handle:"",storyUrl:"",position:"",fileName:"",createdAt:""};$("handle").value="";$("storyUrl").value="";$("storyImage").value="";$("preview").src="";$("preview").classList.add("hidden");document.querySelectorAll('input[name="position"]').forEach(x=>x.checked=false);show(1);});
+ $("copySummary").addEventListener("click",async()=>{const t="CONSULTA VIPP\nPerfil: "+request.handle+"\nPosição: "+(request.position==="cima"?"Participante de cima":"Participante de baixo")+"\nLink do Story: "+request.storyUrl+"\nArquivo: "+request.fileName+"\nEnviado em: "+request.createdAt;try{await navigator.clipboard.writeText(t);$("copySummary").textContent="COPIADO!";}catch(e){window.prompt("Copie seu protocolo:",t);}});
+ try{const saved=JSON.parse(localStorage.getItem("consultaVippRequest")||"null");if(saved&&saved.handle){request=saved;$("handle").value=saved.handle.replace("@","");}}catch(e){}
+})();
+</script>
+</body>
+</html>
